@@ -122,3 +122,35 @@ class CanteenApp(QWidget):
             lines.append(footer)
         self.summary.setPlainText("\n".join(lines))
 
+
+
+    # ---------- Actions ----------
+    def add_to_order(self):
+        if self.order_closed:
+            self.show_error("This order is complete. Click 'New Order' to continue.")
+            return
+
+        try:
+            qty = int(self.qty_input.text().strip())
+        except ValueError:
+            self.show_error("Quantity must be a whole number (e.g. 1, 2, 3).")
+            return
+
+        if qty <= 0:
+            self.show_error("Quantity must be greater than zero.")
+            return
+
+        name = self.product_box.currentData()
+        price = PRODUCTS[name]
+
+        # If the product is already in the order, increase its quantity
+        for item in self.order:
+            if item["name"] == name:
+                item["qty"] += qty
+                break
+        else:
+            self.order.append({"name": name, "price": price, "qty": qty})
+
+        self.qty_input.setText("1")
+        self.refresh_summary()
+
