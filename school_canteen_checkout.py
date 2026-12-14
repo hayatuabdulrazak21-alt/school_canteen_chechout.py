@@ -79,3 +79,46 @@ class CanteenApp(QWidget):
         self.new_btn = QPushButton("New Order")
         self.new_btn.clicked.connect(self.new_order)
         layout.addWidget(self.new_btn, 8, 0, 1, 2)
+
+  # ---------- Helpers ----------
+    def show_error(self, message):
+        QMessageBox.warning(self, "Error", message)
+
+    def calculate_subtotal(self):
+        """Loop through the order, return the subtotal."""
+        subtotal = 0
+        for item in self.order:
+            subtotal += item["price"] * item["qty"]
+        return subtotal
+
+    def get_discount_rate(self, subtotal):
+        if subtotal < 2000:
+            return 0.0
+        elif subtotal < 5000:
+            return 0.05
+        else:
+            return 0.10
+
+    def item_lines(self):
+        """Build the receipt lines for each item using a for loop."""
+        lines = []
+        for item in self.order:
+            cost = item["price"] * item["qty"]
+            lines.append(
+                f"{item['name']}\n"
+                f"   {item['qty']} x {naira(item['price'])} = {naira(cost)}"
+            )
+        return lines
+
+    def refresh_summary(self, footer=""):
+        lines = ["=== CANTEEN RECEIPT ===", ""]
+        if self.order:
+            lines.extend(self.item_lines())
+        else:
+            lines.append("(no items yet)")
+        lines.append("")
+        lines.append(f"Subtotal: {naira(self.calculate_subtotal())}")
+        if footer:
+            lines.append(footer)
+        self.summary.setPlainText("\n".join(lines))
+
