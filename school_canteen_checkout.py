@@ -35,3 +35,47 @@ class CanteenApp(QWidget):
 
         self.build_ui()
         self.refresh_summary()
+
+
+    # ---------- UI ----------
+    def build_ui(self):
+        layout = QGridLayout(self)
+
+        title = QLabel("School Canteen Checkout")
+        title.setFont(QFont("Arial", 16, QFont.Weight.Bold))
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        layout.addWidget(title, 0, 0, 1, 2)
+
+        layout.addWidget(QLabel("Product:"), 1, 0)
+        self.product_box = QComboBox()
+        for name, price in PRODUCTS.items():
+            self.product_box.addItem(f"{name} - {naira(price)}", name)
+        layout.addWidget(self.product_box, 1, 1)
+
+        layout.addWidget(QLabel("Quantity:"), 2, 0)
+        self.qty_input = QLineEdit("1")
+        self.qty_input.setPlaceholderText("Enter quantity")
+        layout.addWidget(self.qty_input, 2, 1)
+
+        self.add_btn = QPushButton("Add to Order")
+        self.add_btn.clicked.connect(self.add_to_order)
+        layout.addWidget(self.add_btn, 3, 0, 1, 2)
+
+        layout.addWidget(QLabel("Order Summary / Receipt:"), 4, 0, 1, 2)
+        self.summary = QTextEdit()
+        self.summary.setReadOnly(True)
+        self.summary.setFont(QFont("Courier New", 10))
+        layout.addWidget(self.summary, 5, 0, 1, 2)
+
+        layout.addWidget(QLabel("Amount Paid (₦):"), 6, 0)
+        self.paid_input = QLineEdit()
+        self.paid_input.setPlaceholderText("Enter amount paid")
+        layout.addWidget(self.paid_input, 6, 1)
+
+        self.checkout_btn = QPushButton("Checkout")
+        self.checkout_btn.clicked.connect(self.checkout)
+        layout.addWidget(self.checkout_btn, 7, 0, 1, 2)
+
+        self.new_btn = QPushButton("New Order")
+        self.new_btn.clicked.connect(self.new_order)
+        layout.addWidget(self.new_btn, 8, 0, 1, 2)
