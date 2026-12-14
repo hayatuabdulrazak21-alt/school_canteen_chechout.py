@@ -173,3 +173,8 @@ class CanteenApp(QWidget):
             self.show_error("Amount paid cannot be negative.")
             return
 
+        subtotal = self.calculate_subtotal()
+        rate = self.get_discount_rate(subtotal)
+        discount = subtotal * rate
+        total = subtotal - discount
+
