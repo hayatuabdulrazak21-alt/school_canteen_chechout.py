@@ -154,3 +154,22 @@ class CanteenApp(QWidget):
         self.qty_input.setText("1")
         self.refresh_summary()
 
+    def checkout(self):
+        if self.order_closed:
+            self.show_error("This order is already paid. Click 'New Order'.")
+            return
+
+        if not self.order:
+            self.show_error("The order is empty. Add at least one item first.")
+            return
+
+        try:
+            paid = float(self.paid_input.text().strip().replace(",", ""))
+        except ValueError:
+            self.show_error("Amount paid must be a valid number.")
+            return
+
+        if paid < 0:
+            self.show_error("Amount paid cannot be negative.")
+            return
+
