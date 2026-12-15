@@ -206,3 +206,8 @@ class CanteenApp(QWidget):
         self.refresh_summary()
 
 
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = CanteenApp()
+    window.show()
+    sys.exit(app.exec())
