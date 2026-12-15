@@ -196,4 +196,13 @@ class CanteenApp(QWidget):
             self.summary.setPlainText("\n".join(lines))
             return
 
-        
+
+    def new_order(self):
+        self.order.clear()
+        self.order_closed = False
+        self.qty_input.setText("1")
+        self.paid_input.clear()
+        self.product_box.setCurrentIndex(0)
+        self.refresh_summary()
+
+
