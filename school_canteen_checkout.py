@@ -178,3 +178,22 @@ class CanteenApp(QWidget):
         discount = subtotal * rate
         total = subtotal - discount
 
+        
+        # Build the receipt
+        lines = ["=== CANTEEN RECEIPT ===", ""]
+        lines.extend(self.item_lines())
+        lines.append("")
+        lines.append(f"Subtotal:     {naira(subtotal)}")
+        lines.append(f"Discount ({rate * 100:.0f}%): -{naira(discount)}")
+        lines.append(f"Final Total:  {naira(total)}")
+        lines.append(f"Amount Paid:  {naira(paid)}")
+
+        if paid < total:
+            # Not enough: show shortfall, keep the order open
+            shortfall = total - paid
+            lines.append("")
+            lines.append(f"INSUFFICIENT PAYMENT. Customer must pay {naira(shortfall)} more.")
+            self.summary.setPlainText("\n".join(lines))
+            return
+
+        
